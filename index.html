@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz 15 Anos, Meu Amor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Parisienne&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="particles-container" aria-hidden="true"></div>
+
+  <main class="stage">
+    <!-- Cartão Central em Cima -->
+    <article class="main-card">
+      <div class="crown-divider" aria-hidden="true">
+        <span class="gold-line"></span>
+        <svg class="crown-icon" viewBox="0 0 36 24" fill="none">
+          <path
+            d="M3 19L6 7L13.5 13L18 4L22.5 13L30 7L33 19H3Z"
+            stroke="#c59d5f"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+            fill="rgba(197,157,95,0.14)"
+          />
+          <circle cx="18" cy="2.5" r="1.4" fill="#c59d5f" />
+          <circle cx="5.5" cy="5.5" r="1.2" fill="#c59d5f" />
+          <circle cx="30.5" cy="5.5" r="1.2" fill="#c59d5f" />
+          <path d="M4 21.5H32" stroke="#c59d5f" stroke-width="1.4" stroke-linecap="round" />
+        </svg>
+        <span class="gold-line"></span>
+      </div>
+
+      <p id="date-display" class="date-label">15 Anos • Que seus sonhos cresçam com a sua coragem</p>
+
+      <h1 class="main-title">Feliz aniversário 15 Anos, Meu Amor</h1>
+      <h2 id="girlfriend-name" class="script-subtitle">Minha Princesa</h2>
+
+      <div class="heart-divider" aria-hidden="true">
+        <span class="thin-line"></span>
+        <span class="pulse-heart">♥</span>
+        <span class="thin-line"></span>
+      </div>
+
+      <p id="love-message" class="love-text">
+        "Amor hoje nessa data tao especial dia 29/12/26 além de ser seu aniversario tambem ta fazendo seis meses que a gente se conhce e muito importante essa data para mim e para voc~e que e o aniversario da minha princesa e a data que mudou a minha vida para melhor com sua chega te amo demais e te agradeço por tudo muitos anos de vida e felicidades meu neném."
+      </p>
+
+      <div class="quotes-grid">
+        <div class="quote-card">
+          <span class="quote-icon">✨</span>
+          <p>“Ao seu lado, até os dias comuns se tornam especiais.”</p>
+        </div>
+
+        <div class="quote-card">
+          <span class="quote-icon">👑</span>
+          <p>“Te amar é a melhor decisão que já tomei.”</p>
+        </div>
+
+        <div class="quote-pill-forever">
+          <span>💖 Para Sempre Nós</span>
+        </div>
+      </div>
+
+      <hr class="card-divider" />
+
+      <div class="signature-block">
+        <span class="signature-prefix">Com todo o meu amor,</span>
+        <p id="sender-name" class="signature-name"></p>
+      </div>
+
+      <button type="button" id="love-btn" class="love-action-btn">
+        Enviar carinho ✨
+      </button>
+    </article>
+
+    <!-- 4 Fotos em Baixo -->
+    <section class="photos-bottom" aria-label="Nossas fotos">
+      <figure class="polaroid tilt-1" data-photo-index="0" title="Clique para escolher a foto 1">
+        <div class="polaroid-frame">
+          <img id="photo-img-0" src="uploaded-photo.png" alt="Nossa foto 1" />
+          <div class="photo-overlay">Trocar foto 1</div>
+        </div>
+        <figcaption id="photo-cap-0" class="polaroid-caption"></figcaption>
+      </figure>
+
+      <figure class="polaroid tilt-2" data-photo-index="1" title="Clique para escolher a foto 2">
+        <div class="polaroid-frame">
+          <img id="photo-img-1" src="henrique.PNG" alt="Nossa foto 2" />
+          <div class="photo-overlay">Trocar foto 2</div>
+        </div>
+        <figcaption id="photo-cap-1" class="polaroid-caption"></figcaption>
+      </figure>
+
+      <figure class="polaroid tilt-3" data-photo-index="2" title="Clique para escolher a foto 3">
+        <div class="polaroid-frame">
+          <img id="photo-img-2" src="pietra.PNG" alt="Nossa foto 3" />
+          <div class="photo-overlay">Trocar foto 3</div>
+        </div>
+        <figcaption id="photo-cap-2" class="polaroid-caption"></figcaption>
+      </figure>
+
+      <figure class="polaroid tilt-4" data-photo-index="3" title="Clique para escolher a foto 4">
+        <div class="polaroid-frame">
+          <img id="photo-img-3" src="Capturar.PNG" alt="Nossa foto 4" />
+          <div class="photo-overlay">Trocar foto 4</div>
+        </div>
+        <figcaption id="photo-cap-3" class="polaroid-caption"></figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <input type="file" id="photo-file-input" accept="image/*" class="hidden" />
+
+  <script src="script.js"></script>
+</body>
+</html>

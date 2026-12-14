@@ -1,0 +1,540 @@
+:root {
+  --bg-deep: #0b081d;
+  --bg-indigo: #151038;
+  --card-glass: rgba(18, 15, 46, 0.86);
+  --blue-electric: #38bdf8;
+  --blue-neon: #3b82f6;
+  --purple-neon: #a855f7;
+  --violet-bright: #c084fc;
+  --cyan-glow: rgba(56, 189, 248, 0.55);
+  --purple-glow: rgba(168, 85, 247, 0.55);
+  --text-light: #f5f3ff;
+  --text-muted: #c4b5fd;
+  --border-rgb: rgba(139, 92, 246, 0.65);
+  --shadow-rgb:
+    0 20px 60px rgba(88, 28, 135, 0.55),
+    0 0 38px rgba(56, 189, 248, 0.35),
+    0 0 65px rgba(168, 85, 247, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 82% 18%, rgba(168, 85, 247, 0.34) 0%, transparent 48%),
+    radial-gradient(circle at 50% 88%, rgba(99, 102, 241, 0.32) 0%, transparent 55%),
+    linear-gradient(135deg, #070514 0%, var(--bg-deep) 45%, var(--bg-indigo) 100%);
+  color: var(--text-light);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 14px 40px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Estrelas e pontos de luz azul/roxo no fundo */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(125, 211, 252, 0.95) 1.5px, transparent 2px),
+    radial-gradient(circle, rgba(192, 132, 252, 0.85) 1.5px, transparent 2px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.75) 1px, transparent 2px);
+  background-size: 130px 130px, 190px 190px, 95px 95px;
+  background-position: 0 0, 45px 70px, 20px 35px;
+  pointer-events: none;
+  animation: twinkleBg 4.5s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+@keyframes twinkleBg {
+  0% { opacity: 0.45; }
+  100% { opacity: 1; }
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Partículas flutuantes com brilho azul/roxo */
+#particles-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  overflow: hidden;
+}
+
+.floating-particle {
+  position: absolute;
+  bottom: -30px;
+  animation: floatUp linear forwards;
+  user-select: none;
+  color: #e0e7ff !important;
+  text-shadow:
+    0 0 10px rgba(56, 189, 248, 0.95),
+    0 0 20px rgba(168, 85, 247, 0.9);
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(0.75) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-108vh) scale(1.2) rotate(24deg);
+    opacity: 0;
+  }
+}
+
+/* Palco vertical: Cartão em cima e as 4 fotos em baixo */
+.stage {
+  width: 100%;
+  max-width: 880px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Fila das 4 fotos na parte inferior */
+.photos-bottom {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(135px, 190px));
+  justify-content: center;
+  align-items: center;
+  gap: clamp(12px, 2vw, 22px);
+}
+
+/* Polaroids com borda neon azul & roxo */
+.polaroid {
+  width: 100%;
+  background: linear-gradient(145deg, rgba(24, 20, 62, 0.95) 0%, rgba(36, 22, 78, 0.92) 100%);
+  padding: 9px 9px 14px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(96, 165, 250, 0.75);
+  box-shadow:
+    0 14px 30px rgba(10, 6, 30, 0.75),
+    0 0 22px rgba(56, 189, 248, 0.4),
+    0 0 32px rgba(168, 85, 247, 0.35),
+    inset 0 0 14px rgba(139, 92, 246, 0.25);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  user-select: none;
+  position: relative;
+}
+
+.polaroid:hover {
+  transform: scale(1.07) translateY(-4px) rotate(0deg) !important;
+  border-color: var(--blue-electric);
+  box-shadow:
+    0 20px 40px rgba(10, 6, 30, 0.85),
+    0 0 30px rgba(56, 189, 248, 0.85),
+    0 0 45px rgba(168, 85, 247, 0.75);
+  z-index: 10;
+}
+
+.tilt-1 {
+  transform: rotate(-3deg);
+}
+
+.tilt-2 {
+  transform: rotate(2.4deg);
+}
+
+.tilt-3 {
+  transform: rotate(-2.2deg);
+}
+
+.tilt-4 {
+  transform: rotate(3.2deg);
+}
+
+.polaroid-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.4;
+  background: #17123b;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+}
+
+.polaroid-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.78), rgba(147, 51, 234, 0.78));
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  text-align: center;
+  padding: 6px;
+}
+
+.polaroid:hover .photo-overlay {
+  opacity: 1;
+}
+
+.polaroid-caption {
+  margin-top: 8px;
+  text-align: center;
+  font-family: 'Parisienne', cursive;
+  font-size: 20px;
+  color: #e9d5ff;
+  text-shadow: 0 0 10px rgba(168, 85, 247, 0.75), 0 0 18px rgba(56, 189, 248, 0.5);
+  line-height: 1.1;
+  min-height: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Cartão Principal com brilho RGB Azul & Roxo */
+.main-card {
+  width: 100%;
+  max-width: 620px;
+  background: linear-gradient(155deg, rgba(19, 16, 52, 0.94) 0%, rgba(28, 18, 68, 0.92) 55%, rgba(16, 24, 64, 0.94) 100%);
+  backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(96, 165, 250, 0.7);
+  border-radius: 26px;
+  padding: clamp(26px, 4vw, 44px) clamp(20px, 3.5vw, 42px);
+  box-shadow:
+    var(--shadow-rgb),
+    inset 0 0 30px rgba(139, 92, 246, 0.22);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  animation: rgbCardGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes rgbCardGlow {
+  0% {
+    border-color: rgba(56, 189, 248, 0.75);
+    box-shadow:
+      0 20px 60px rgba(30, 58, 138, 0.55),
+      0 0 36px rgba(56, 189, 248, 0.45),
+      inset 0 0 26px rgba(56, 189, 248, 0.18);
+  }
+  100% {
+    border-color: rgba(192, 132, 252, 0.85);
+    box-shadow:
+      0 20px 60px rgba(88, 28, 135, 0.6),
+      0 0 42px rgba(168, 85, 247, 0.5),
+      inset 0 0 28px rgba(168, 85, 247, 0.22);
+  }
+}
+
+.main-card::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  border-radius: 19px;
+  box-shadow: inset 0 0 18px rgba(56, 189, 248, 0.18);
+  pointer-events: none;
+}
+
+.main-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(56, 189, 248, 0.22),
+    rgba(192, 132, 252, 0.26),
+    transparent
+  );
+  transform: rotate(25deg);
+  animation: cardSheen 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes cardSheen {
+  0%, 50% {
+    left: -65%;
+  }
+  100% {
+    left: 135%;
+  }
+}
+
+.crown-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.gold-line {
+  width: 54px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--blue-electric), var(--purple-neon), transparent);
+  box-shadow: 0 0 10px var(--cyan-glow);
+}
+
+.crown-icon {
+  width: 36px;
+  height: 24px;
+  filter: hue-rotate(195deg) saturate(2.2) brightness(1.3) drop-shadow(0 0 10px rgba(56, 189, 248, 0.9));
+}
+
+.date-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+  margin-bottom: 12px;
+}
+
+.main-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.6rem, 5.2vw, 4.1rem);
+  font-weight: 400;
+  line-height: 1.12;
+  background: linear-gradient(90deg, #60a5fa 0%, #38bdf8 25%, #e879f9 50%, #a855f7 75%, #60a5fa 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgba(139, 92, 246, 0.65));
+  animation: rgbTextFlow 4s linear infinite;
+  margin-bottom: 4px;
+}
+
+@keyframes rgbTextFlow {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+.script-subtitle {
+  font-family: 'Alex Brush', cursive;
+  font-size: clamp(2.1rem, 3.9vw, 3rem);
+  font-weight: 400;
+  color: #d8b4fe;
+  text-shadow:
+    0 0 12px rgba(168, 85, 247, 0.9),
+    0 0 24px rgba(56, 189, 248, 0.65);
+  line-height: 1.15;
+}
+
+.heart-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 14px auto 18px;
+}
+
+.thin-line {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--blue-electric), var(--purple-neon), transparent);
+  box-shadow: 0 0 8px var(--purple-glow);
+}
+
+.pulse-heart {
+  color: #c084fc;
+  font-size: 17px;
+  text-shadow:
+    0 0 10px rgba(192, 132, 252, 0.95),
+    0 0 20px rgba(56, 189, 248, 0.85);
+  animation: heartbeat 1.6s infinite ease-in-out;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.28); }
+}
+
+.love-text {
+  font-size: clamp(1.12rem, 1.8vw, 1.32rem);
+  line-height: 1.65;
+  color: #ede9fe;
+  text-shadow: 0 1px 8px rgba(15, 10, 40, 0.8);
+  max-width: 480px;
+  margin: 0 auto 20px;
+}
+
+/* Cartões das frases */
+.quotes-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 0 auto 22px;
+  max-width: 440px;
+}
+
+.quote-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 18px;
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    rgba(30, 58, 138, 0.38) 0%,
+    rgba(88, 28, 135, 0.42) 50%,
+    rgba(17, 24, 68, 0.5) 100%
+  );
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  box-shadow:
+    0 6px 20px rgba(15, 10, 45, 0.45),
+    0 0 16px rgba(56, 189, 248, 0.2),
+    inset 0 0 14px rgba(168, 85, 247, 0.22);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.quote-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(192, 132, 252, 0.85);
+  box-shadow:
+    0 10px 24px rgba(88, 28, 135, 0.45),
+    0 0 22px rgba(56, 189, 248, 0.45);
+}
+
+.quote-icon {
+  font-size: 16px;
+  filter: drop-shadow(0 0 8px rgba(192, 132, 252, 0.85));
+  flex-shrink: 0;
+}
+
+.quote-card p {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.6vw, 1.22rem);
+  font-weight: 500;
+  color: #f3e8ff;
+  text-shadow: 0 0 12px rgba(168, 85, 247, 0.45);
+  line-height: 1.35;
+}
+
+.quote-pill-forever {
+  margin-top: 2px;
+  padding: 6px 20px;
+  border-radius: 999px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #bae6fd;
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.35), rgba(147, 51, 234, 0.45));
+  border: 1px solid rgba(168, 85, 247, 0.65);
+  box-shadow:
+    0 0 18px rgba(168, 85, 247, 0.45),
+    inset 0 0 10px rgba(56, 189, 248, 0.3);
+}
+
+.card-divider {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.7), rgba(168, 85, 247, 0.7), transparent);
+  margin: 0 auto 16px;
+}
+
+.signature-block {
+  margin-bottom: 18px;
+}
+
+.signature-prefix {
+  display: block;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.signature-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.2rem;
+  color: #bae6fd;
+  text-shadow:
+    0 0 12px rgba(56, 189, 248, 0.8),
+    0 0 22px rgba(168, 85, 247, 0.65);
+  line-height: 1.1;
+}
+
+/* Botão principal RGB Azul & Roxo Neon */
+.love-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(186, 230, 253, 0.8);
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #06b6d4 100%);
+  background-size: 200% auto;
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 6px rgba(15, 10, 45, 0.6);
+  cursor: pointer;
+  box-shadow:
+    0 10px 26px rgba(124, 58, 237, 0.55),
+    0 0 22px rgba(56, 189, 248, 0.65);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-position 0.4s ease;
+}
+
+.love-action-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  background-position: right center;
+  box-shadow:
+    0 14px 32px rgba(168, 85, 247, 0.75),
+    0 0 30px rgba(56, 189, 248, 0.9);
+}
+
+.love-action-btn:active {
+  transform: scale(0.97);
+}
+
+/* Responsivo: grelha 2x2 no telemóvel */
+@media (max-width: 640px) {
+  .photos-bottom {
+    grid-template-columns: repeat(2, minmax(135px, 175px));
+    gap: 14px;
+  }
+}
